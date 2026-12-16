@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBI × 100% Bonus Depreciation — December vs January Equipment Purchase Calculator (2026–2027)</title>
+<meta name="description" content="Free 2026–2027 OBBBA calculator: does buying business equipment in December 2026 or January 2027 save more federal tax? Models 100% bonus depreciation (§168(k)), the §179 limit, and the 20% QBI deduction (§199A) with SSTB and W-2 wage limits. No sign-up.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://looda0608-art.github.io/qbi-bonus-depreciation/">
+<meta name="theme-color" content="#070d17">
+<meta name="author" content="QBI Bonus Depreciation Timing Calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QBI × Bonus Depreciation Timing Calculator">
+<meta property="og:title" content="Buy equipment in December or January? QBI × 100% Bonus Depreciation Calculator (2026–2027)">
+<meta property="og:description" content="100% bonus depreciation is permanent — so timing is about tax brackets and your §199A QBI deduction, not the percentage. Compare Dec 2026 vs Jan 2027 in federal tax, with W-2 wage limits and SSTB phase-out.">
+<meta property="og:url" content="https://looda0608-art.github.io/qbi-bonus-depreciation/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://looda0608-art.github.io/qbi-bonus-depreciation/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="QBI × 100% Bonus Depreciation calculator — December 2026 vs January 2027 equipment purchase tax comparison">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://looda0608-art.github.io/qbi-bonus-depreciation/og.png">
+<meta name="twitter:title" content="December or January equipment purchase? QBI × 100% Bonus Depreciation Calculator">
+<meta name="twitter:description" content="Compare the two-year federal tax of buying equipment in Dec 2026 vs Jan 2027, including the §199A QBI deduction loss that cuts the real benefit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E%E2%86%98%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216183424">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://looda0608-art.github.io/qbi-bonus-depreciation/#app",
+      "name": "QBI × 100% Bonus Depreciation — December vs January Equipment Purchase Calculator (2026–2027)",
+      "url": "https://looda0608-art.github.io/qbi-bonus-depreciation/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compares the two-year federal income tax of placing business equipment in service in December 2026 versus January 2027 under OBBBA rules: permanent 100% bonus depreciation (§168(k)), the Section 179 dollar limit, the 20% QBI deduction (§199A) with the W-2 wage/UBIA limit, the SSTB phase-out, 2026–2027 brackets and the $400/$415 minimum QBI deduction.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "December 2026 vs January 2027 equipment placement side by side",
+        "Permanent 100% bonus depreciation under §168(k) (OBBBA §70301)",
+        "Section 179 expensing limit 2026 $2,560,000 / 2027 $2,640,000 with phase-out",
+        "§199A QBI deduction including W-2 wage / UBIA limit, SSTB phase-out and $400/$415 minimum",
+        "Negative QBI carryforward and 5-year MACRS comparison for electing out",
+        "Shareable link, copyable summary and PNG result card"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://looda0608-art.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "QBI × Bonus Depreciation Timing Calculator", "item": "https://looda0608-art.github.io/qbi-bonus-depreciation/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is 100% bonus depreciation still available for equipment bought in 2026 and 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The One Big Beautiful Bill Act (§70301) made 100% additional first-year depreciation permanent under IRC §168(k) for qualified property acquired and placed in service after January 19, 2025. There is no longer a scheduled phase-down, so both a December 2026 purchase and a January 2027 purchase qualify for 100% — provided the equipment is new (original use begins with you), the property is of a qualifying type, and it is actually placed in service in that year. The IRS interim guidance is Notice 2026-11." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does buying equipment in December actually save more than buying in January if both years get 100% bonus depreciation?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only when the tax rate, brackets or QBI deduction make 2026 worth more than 2027. With 100% in both years, timing shifts one deduction between 2026 and 2027: you win if your 2026 marginal rate is higher, if your taxable income is lower in 2027 relative to the inflation-adjusted brackets, or if the purchase pulls your 2026 taxable income below a §199A threshold (for example restoring the full QBI deduction or escaping the SSTB phase-out). You may lose if 2027 income will be much higher, because the deduction is worth more in the higher bracket. And because the deduction also shrinks your QBI, the real saving is usually less than price × your tax bracket." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my tax saving less than price × my marginal tax rate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because the equipment deduction reduces qualified business income (QBI), and the §199A QBI deduction is 20% of QBI (capped at 20% of taxable income). Each dollar of equipment deduction can cut your QBI deduction by about 20 cents, so a dollar of deduction removes only about 80 cents of taxable income. In the 24% bracket that is roughly a 19.2% effective benefit, not 24%. The calculator shows both numbers — the naive price × bracket figure and the real two-year saving — so you can see the gap." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the §199A QBI deduction interact with a big equipment purchase?",
+          "acceptedAnswer": { "@type": "Answer", "text": "QBI is your business income after business deductions, including the §168(k) or §179 equipment deduction. A large purchase can push QBI negative (the loss carries forward to next year's QBI) or push taxable income below the §199A threshold. Below the threshold ($403,500 married filing jointly / $201,750 others for 2026; $416,600 / $208,300 for 2027) the W-2 wage limit does not apply and a specified service trade or business (SSTB) keeps its full 20%. Inside the expanded phase-in range ($150,000 wide for joint filers, $75,000 for others) the W-2 wage / UBIA limit and the SSTB exclusion phase in; above it an SSTB gets nothing and other businesses are capped at the greater of 50% of W-2 wages or 25% of W-2 wages plus 2.5% of UBIA." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to place the equipment in service by December 31, or is ordering it enough?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Placed in service. For bonus depreciation and §179 the property must be placed in service during the tax year — ready and available for its specific use. Paying a deposit or signing an order sheet in December 2026 is not enough if delivery and installation happen in 2027; that is a 2027 deduction. A written binding contract entered into in 2026 does not move the acquisition date for §168(k) purposes either. If you want a 2026 deduction, the equipment must be delivered, installed and ready to use by December 31, 2026." }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the Section 179 limits for 2026 and 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For 2026 the maximum §179 expense deduction is $2,560,000 and it phases out dollar-for-dollar above $4,090,000 of §179 property placed in service (fully gone at $6,650,000); the heavy-SUV sublimit is $32,000. For 2027 the limit is $2,640,000 with the phase-out starting at $4,230,000 and an SUV sublimit of $33,100 (Rev. Proc. 2025-32 §4.24; Rev. Proc. 2026-35 §3.26). A §179 election also cannot create a business loss — it is limited to taxable income from the active conduct of a trade or business — while 100% bonus depreciation can. §179 works for used equipment that qualifies; bonus depreciation requires new property." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the new $400 minimum QBI deduction?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Starting in 2026, a taxpayer with at least $1,000 of aggregate QBI from active trades or businesses in which they materially participate gets a QBI deduction of at least $400 (indexed: $1,030 of QBI and $415 for 2027), even if the normal calculation gives less. A large equipment purchase can cut your QBI below $1,000 — for example to zero or a loss — and then the minimum is lost too. The calculator applies the minimum only when aggregate QBI is at or above the threshold." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I wait until January to keep my cash one more month?",
+          "acceptedAnswer": { "@type": "Answer", "text": "That has a real but small value: at a 5% discount rate, holding the purchase price for one extra month is worth about 0.4% of the price. The calculator's present-value line combines that with the value of getting the tax saving one year earlier (the 2026 tax return is paid around April 2027, the 2027 return around April 2028). Usually the tax-rate and QBI effects are much larger. Remember too that buying in January 2027 cannot be turned into a 2026 deduction after the year ends — a §179 election for 2026 cannot be made later." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">↘ QBI × Bonus Depreciation</a>
+    <nav>
+      <a href="#calculator">Calculator</a>
+      <a href="#rules">2026–2027 rules</a>
+      <a href="#how">Assumptions</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">OBBBA 2026–2027 · §168(k) · §179 · §199A</p>
+    <h1>Business equipment: buy it in <span class="hl">December</span> or wait for <span class="hl">January</span>?</h1>
+    <p class="lede">100% bonus depreciation is now permanent, so the percentage is the same in 2026 and 2027. What changes is <strong>which year's brackets and QBI deduction</strong> absorb the write-off — and a big purchase also shrinks your 20% §199A deduction. Enter your numbers to see the real two-year federal tax difference.</p>
+    <div class="hero-meta">
+      <span>✓ 100% bonus depreciation (permanent)</span>
+      <span>✓ §179 limits: $2.56M / $2.64M</span>
+      <span>✓ QBI deduction, W-2 wage &amp; UBIA limit, SSTB phase-out</span>
+      <span>✓ No sign-up · nothing leaves your browser</span>
+    </div>
+  </section>
+
+  <section id="calculator" class="calc" aria-labelledby="calcTitle">
+    <h2 id="calcTitle">Your numbers</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Baseline <span class="dim">(before this purchase)</span></h3>
+        <div class="field">
+          <label for="status">Filing status</label>
+          <select id="status">
+            <option value="MFJ">Married filing jointly</option>
+            <option value="Single">Single</option>
+            <option value="HoH">Head of household</option>
+            <option value="MFS">Married filing separately</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bizType">Business type</label>
+          <select id="bizType">
+            <option value="qual">Qualified business (not an SSTB) — retail, e-commerce, manufacturing, trades, most services</option>
+            <option value="sstb">SSTB — consulting, law, health, finance, accounting, performing arts, athletics, brokerage</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qbi2026">2026 QBI before this purchase <span class="dim">(business net profit)</span></label>
+          <div class="money"><span>$</span><input id="qbi2026" type="number" min="0" step="1000" value="350000" inputmode="numeric"></div>
+        </div>
+        <div class="field">
+          <label for="other2026">2026 other income <span class="dim">(W-2 wages, interest, etc.)</span></label>
+          <div class="money"><span>$</span><input id="other2026" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+        </div>
+        <div class="field checkline">
+          <label class="chk"><input type="checkbox" id="stdToggle" checked> Use the standard deduction</label>
+        </div>
+        <div class="row2 hidden" id="itemizedRow">
+          <div class="field">
+            <label for="itemized2026">2026 itemized / other deductions</label>
+            <div class="money"><span>$</span><input id="itemized2026" type="number" min="0" step="500" value="30000" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="itemized2027">2027 itemized / other deductions</label>
+            <div class="money"><span>$</span><input id="itemized2027" type="number" min="0" step="500" value="31000" inputmode="numeric"></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="wages">W-2 wages paid by the business</label>
+            <div class="money"><span>$</span><input id="wages" type="number" min="0" step="1000" value="80000" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="ubia">Existing UBIA of qualified property</label>
+            <div class="money"><span>$</span><input id="ubia" type="number" min="0" step="1000" value="50000" inputmode="numeric"></div>
+          </div>
+        </div>
+        <p class="hint">W-2 wages and UBIA only matter once taxable income is above the §199A threshold. UBIA is the unadjusted basis of business property — it is not reduced by depreciation, and the new equipment adds its full cost once placed in service.</p>
+      </div>
+
+      <div class="card">
+        <h3>The purchase</h3>
+        <div class="field">
+          <label for="price">Equipment cost</label>
+          <div class="money"><span>$</span><input id="price" type="number" min="0" step="1000" value="120000" inputmode="numeric"></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="propNew">Property</label>
+            <select id="propNew">
+              <option value="new">New (original use) — bonus eligible</option>
+              <option value="used">Used — §179 / MACRS only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="method">How to write it off</label>
+            <select id="method">
+              <option value="bonus">100% bonus depreciation (§168(k))</option>
+              <option value="s179">Section 179 expensing</option>
+              <option value="macrs">Elect out → 5-year MACRS</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="methodHint">With 100% bonus depreciation the full cost is deducted in the year the equipment is placed in service — December 31, 2026 vs. January 1, 2027 is the whole game.</p>
+
+        <h3 class="mt">2027 outlook</h3>
+        <div class="field">
+          <label for="outlook">Next year's business income</label>
+          <select id="outlook">
+            <option value="same">Same as 2026</option>
+            <option value="custom">Different — let me enter 2027</option>
+          </select>
+        </div>
+        <div class="row2 hidden" id="outlookRow">
+          <div class="field">
+            <label for="qbi2027">2027 QBI before purchase</label>
+            <div class="money"><span>$</span><input id="qbi2027" type="number" min="0" step="1000" value="350000" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="other2027">2027 other income</label>
+            <div class="money"><span>$</span><input id="other2027" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+          </div>
+        </div>
+        <details class="adv">
+          <summary>Advanced · discount rate</summary>
+          <div class="field">
+            <label for="rate">Discount rate for present value (%)</label>
+            <input id="rate" type="number" min="0" max="20" step="0.5" value="5">
+          </div>
+          <p class="hint">Used only for the present-value line: the 2026 return is paid around April 2027, the 2027 return around April 2028, and a January buyer keeps the purchase price one extra month.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="resetBtn" class="btn ghost" type="button">Reset example</button>
+      <span class="dim small">Runs entirely in your browser · calculations update as you type</span>
+    </div>
+  </section>
+
+  <section id="results" class="results" aria-live="polite">
+    <div id="verdict" class="verdict">
+      <p id="verdictBig" class="verdict-big">—</p>
+      <p id="verdictSub" class="verdict-sub">—</p>
+    </div>
+
+    <div id="statGrid" class="stats"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>December 2026 vs. January 2027 — side by side</h3>
+        <div class="btns">
+          <button id="copyBtn" class="btn small" type="button">Copy summary</button>
+          <button id="linkBtn" class="btn small" type="button">Copy share link</button>
+          <button id="pngBtn" class="btn small primary" type="button">Download PNG card</button>
+          <span id="copyMsg" class="copymsg" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table id="compareTable" class="tbl">
+          <thead>
+            <tr><th>Two-year federal income tax</th><th>Buy in Dec 2026</th><th>Wait → Jan 2027</th><th>Difference</th></tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+      <div class="chart" id="barChart" aria-hidden="true"></div>
+      <p class="footnote">Federal income tax only. State income tax, self-employment tax, NIIT, AMT and credits other than §199A are not included. Not tax advice.</p>
+    </div>
+
+    <div class="card">
+      <h3>Year-by-year breakdown</h3>
+      <div class="tablewrap">
+        <table id="detailTable" class="tbl detail">
+          <thead>
+            <tr><th>Line</th><th>Dec 2026 <span class="dim">2026</span></th><th>Dec 2026 <span class="dim">2027</span></th><th>Jan 2027 <span class="dim">2026</span></th><th>Jan 2027 <span class="dim">2027</span></th></tr>
+          </thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Why the number isn't just “price × tax bracket”</h3>
+      <div id="why" class="why"></div>
+      <div class="callout" id="naiveBox"></div>
+    </div>
+  </section>
+
+  <section id="rules" class="rules card">
+    <h2>2026–2027 rules used in this calculator</h2>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Item</th><th>2026</th><th>2027</th><th>Authority</th></tr></thead>
+        <tbody>
+          <tr><td>100% bonus depreciation (§168(k))</td><td colspan="2">Permanent 100% for qualified property acquired &amp; placed in service after Jan 19, 2025</td><td>OBBBA §70301; IRS Notice 2026-11</td></tr>
+          <tr><td>§179 max expense / phase-out starts</td><td>$2,560,000 / $4,090,000</td><td>$2,640,000 / $4,230,000</td><td>Rev. Proc. 2025-32 §4.24; 2026-35 §3.26</td></tr>
+          <tr><td>§179 heavy-SUV limit</td><td>$32,000</td><td>$33,100</td><td>same</td></tr>
+          <tr><td>§199A threshold — MFJ</td><td>$403,500</td><td>$416,600</td><td>Rev. Proc. 2025-32 §4.26; 2026-35 §3.28</td></tr>
+          <tr><td>§199A threshold — Single / HoH</td><td>$201,750</td><td>$208,300</td><td>same</td></tr>
+          <tr><td>§199A threshold — MFS</td><td>$201,775</td><td>$208,325</td><td>same</td></tr>
+          <tr><td>§199A phase-in range width</td><td colspan="2">$150,000 MFJ · $75,000 others (widened by OBBBA §70105)</td><td>IRC §199A(b)(3)(B), (d)(3)</td></tr>
+          <tr><td>§199A minimum deduction / min QBI</td><td>$400 / $1,000</td><td>$415 / $1,030</td><td>IRC §199A(i); Rev. Proc. 2025-32 §4.12; 2026-35 §3.28</td></tr>
+          <tr><td>Standard deduction — MFJ / Single / HoH</td><td>$32,200 / $16,100 / $24,150</td><td>$33,200 / $16,600 / $24,925</td><td>Rev. Proc. 2025-32 §4.14; 2026-35</td></tr>
+          <tr><td>Top of 24% bracket — MFJ / Single</td><td>$403,550 / $201,775</td><td>$416,650 / $208,325</td><td>Rev. Proc. 2025-32 §4.01; 2026-35 §3.01</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="how" class="how card">
+    <h2>How the calculator works</h2>
+    <ol class="steps">
+      <li><strong>Two scenarios, one price.</strong> In <em>Dec 2026</em> the equipment is placed in service on or before Dec 31, 2026, so the write-off lands in 2026. In <em>Jan 2027</em> it is placed in service in 2027, so the write-off lands in 2027.</li>
+      <li><strong>The equipment deduction reduces QBI.</strong> 2026 QBI after the purchase = 2026 QBI before the purchase − this year's equipment deduction. If that goes negative, the negative QBI carries forward and reduces 2027 QBI.</li>
+      <li><strong>§199A deduction</strong> is computed on the adjusted QBI: 20% of QBI, capped at 20% of taxable income before the QBI deduction; above the threshold the W-2 wage / UBIA limit phases in (greater of 50% of W-2 wages, or 25% of W-2 wages + 2.5% of UBIA); an SSTB loses a slice of its QBI, wages and UBIA inside the phase-in range and all of it above the range; the $400/$415 minimum applies only when aggregate QBI is at least $1,000/$1,030.</li>
+      <li><strong>Federal income tax</strong> is computed with the 2026 and 2027 bracket tables on taxable income after the QBI deduction. UBIA includes the new equipment's full cost in the year it is placed in service and after (UBIA is not reduced by depreciation).</li>
+      <li><strong>Compare the total of 2026 + 2027 tax.</strong> The present-value line discounts the 2026 tax 3.5 months and the 2027 tax 15.5 months to Dec 31, 2026 and credits the January buyer with holding the cash one month longer.</li>
+    </ol>
+    <h3>Assumptions &amp; limits</h3>
+    <ul class="limits">
+      <li>Federal income tax only — no state tax. Many states (e.g., California, New York) do not conform to bonus depreciation, so state timing can differ.</li>
+      <li>One business, one equipment purchase. QBI from other businesses, REIT dividends, PTP income, capital gains, the 20% taxable-income cap on net capital gain, SE tax, NIIT, AMT and credits other than §199A are not modelled.</li>
+      <li>The §179 income limit is approximated by the business's QBI before the deduction; the remainder, if any, of new property gets 100% bonus depreciation and of used property gets 5-year MACRS (200% DB, half-year: 20% / 32%).</li>
+      <li>The §461(l) excess business loss limitation is not modelled. Business losses are assumed usable against the other income entered.</li>
+      <li>Equipment must actually be placed in service (delivered, installed, ready for use) by Dec 31 to count in 2026. Ordering or paying a deposit is not enough.</li>
+      <li>The calculator is an educational estimate, not tax or legal advice. Confirm with your CPA before committing.</li>
+    </ul>
+  </section>
+
+  <section id="faq" class="faq card">
+    <h2>Frequently asked questions</h2>
+    <details open>
+      <summary>Is 100% bonus depreciation still available for equipment bought in 2026 and 2027?</summary>
+      <p>Yes. The One Big Beautiful Bill Act (§70301) made 100% additional first-year depreciation permanent under IRC §168(k) for qualified property <strong>acquired and placed in service after January 19, 2025</strong>. There is no longer a scheduled phase-down, so both a December 2026 purchase and a January 2027 purchase get 100% — provided the equipment is new (original use begins with you), is a qualifying type of property, and is actually placed in service that year. IRS interim guidance: Notice 2026-11.</p>
+    </details>
+    <details>
+      <summary>Does December really save more than January if both years get 100%?</summary>
+      <p>Only when the tax rate or a threshold makes 2026 worth more than 2027. Timing moves one deduction between two tax years: you win if your 2026 marginal rate is higher, if 2027 brackets (which are inflation-adjusted) would give you less value, or if the purchase pushes 2026 taxable income below a §199A threshold — for example restoring the full QBI deduction or escaping the SSTB phase-out. You can lose if 2027 income will be much higher, because the write-off is then worth more in the higher bracket. The calculator finds which way your numbers go.</p>
+    </details>
+    <details>
+      <summary>Why is my tax saving less than price × my marginal tax rate?</summary>
+      <p>Because the equipment deduction also shrinks your QBI, and the §199A deduction is 20% of QBI. Each dollar of deduction can reduce the QBI deduction by about 20 cents, so roughly 80 cents of every dollar reduces taxable income. In the 24% bracket the real benefit is about 19.2%, not 24%. The calculator shows the naive number next to the real one.</p>
+    </details>
+    <details>
+      <summary>How does §199A interact with a big equipment purchase?</summary>
+      <p>QBI is business income after business deductions, including §168(k) and §179. A large purchase can push QBI negative (the loss carries forward) or push taxable income below the threshold, where the W-2 wage limit does not apply and an SSTB keeps its full 20%. Inside the phase-in range the W-2 wage/UBIA limit and the SSTB exclusion phase in; above it an SSTB gets nothing and other businesses are capped at the greater of 50% of W-2 wages or 25% of W-2 wages + 2.5% of UBIA.</p>
+    </details>
+    <details>
+      <summary>Do I have to place it in service by December 31, or is ordering enough?</summary>
+      <p>Placed in service. For bonus depreciation and §179 the property must be placed in service during the tax year — ready and available for its specific use. A deposit or signed order sheet in December 2026 is not enough if delivery and installation happen in 2027; that becomes a 2027 deduction. A written binding contract in 2026 does not move the acquisition date for §168(k) purposes either.</p>
+    </details>
+    <details>
+      <summary>What are the Section 179 limits for 2026 and 2027?</summary>
+      <p>2026: maximum $2,560,000, phased out dollar-for-dollar above $4,090,000 of §179 property placed in service (fully gone at $6,650,000), heavy-SUV sublimit $32,000. 2027: $2,640,000 with phase-out starting at $4,230,000, SUV sublimit $33,100 (Rev. Proc. 2025-32 §4.24; Rev. Proc. 2026-35 §3.26). A §179 election also cannot create a business loss (it is limited to taxable income from the active conduct of a trade or business), while 100% bonus depreciation can. §179 works for qualifying used equipment; bonus depreciation requires new property.</p>
+    </details>
+    <details>
+      <summary>What is the new $400 minimum QBI deduction?</summary>
+      <p>Starting 2026, a taxpayer with at least $1,000 of aggregate QBI from active trades or businesses in which they materially participate gets a QBI deduction of at least $400 ($415 / $1,030 for 2027), even if the regular calculation gives less. A large equipment purchase can push QBI below $1,000 — then the minimum is lost as well. The calculator applies the minimum only when aggregate QBI is at or above the threshold.</p>
+    </details>
+    <details>
+      <summary>Should I wait until January to keep my cash one more month?</summary>
+      <p>That has a small real value: at a 5% discount rate, holding the purchase price for one month is worth about 0.4% of the price. The present-value line combines that with getting the tax saving one year earlier (the 2026 return is paid around April 2027, the 2027 return around April 2028). Usually the bracket and QBI effects are much larger. And a January purchase cannot be converted into a 2026 deduction later — a §179 election for 2026 cannot be made after the year ends.</p>
+    </details>
+  </section>
+
+  <section id="sources" class="sources card">
+    <h2>Sources</h2>
+    <ul>
+      <li>IRS Notice 2026-11 — interim guidance on §168(k) as amended by OBBBA §70301 (100% permanent bonus depreciation, acquired &amp; placed in service after Jan 19, 2025). <span class="dim">irs.gov/pub/irs-drop/n-26-11.pdf</span></li>
+      <li>IRS Newsroom, Jan 14, 2026 — Treasury, IRS issue guidance on the additional first year depreciation deduction amended as part of the One Big Beautiful Bill.</li>
+      <li>Rev. Proc. 2025-32 — 2026 inflation adjustments: tax brackets §4.01, standard deduction §4.14, §179 §4.24, §199A §4.26.</li>
+      <li>Rev. Proc. 2026-35 / IR-2026-133 — 2027 inflation adjustments: brackets §3.01, §179 §3.26, §199A §3.28, standard deduction.</li>
+      <li>IRC §199A (qualified business income deduction), as amended by OBBBA §70105 (expanded phase-in ranges; $400 minimum deduction); IRC §168(k); IRC §179.</li>
+    </ul>
+    <p class="disclaimer">This tool provides general information and estimates for educational purposes only. It is not tax, legal or accounting advice. Tax law is complex and fact-specific — consult a qualified tax professional before acting.</p>
+  </section>
+
+  <section class="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More free US tax calculators</h2>
+    <div class="moregrid">
+      <a href="https://looda0608-art.github.io/salt-bunching/">🇺🇸 SALT + Charitable Bunching 2-Year Optimizer</a>
+      <a href="https://looda0608-art.github.io/tax-harvest/">🌍 US Tax-Loss Harvesting Calculator</a>
+      <a href="https://looda0608-art.github.io/cliffmap/">📉 CliffMap — every 2026 federal tax cliff</a>
+      <a href="https://looda0608-art.github.io/scorpswitch/">🏢 SCorpSwitch — S-corp vs sole proprietor</a>
+      <a href="https://looda0608-art.github.io/plancliff/">🏥 PlanCliff — health insurance cost curve</a>
+    </div>
+  </section>
+
+</main>
+
+    <!-- kmong-cta:start -->
+    <aside class="kmc" aria-label="크몽 실무 대행 안내">
+      <div class="kmc-in">
+        <span class="kmc-tag">Kmong · spreadsheet &amp; automation</span>
+        <p class="kmc-t">Want this as a spreadsheet, or a calculator of your own?</p>
+        <p class="kmc-d">Excel &amp; Google Sheets automation · from ₩15,000 · revisions included</p>
+      </div>
+      <div class="kmc-act">
+        <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">View on Kmong <span aria-hidden="true">→</span></a>
+        <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">All services</a>
+      </div>
+    </aside>
+    <style>
+    .kmc{max-width:1080px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#111c2e;border:1px solid #22304a;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+    .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+    .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#7dd3fc;background:rgba(125,211,252,.12);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+    .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#f1f5f9;letter-spacing:-.01em;text-align:left}
+    .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#94a3b8;text-align:left}
+    .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+    .kmc-btn{display:inline-block;background:#f8fafc;color:#0b1220;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+    .kmc-btn:hover{opacity:.85}
+    .kmc-lnk{font-size:12.5px;color:#94a3b8;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  
+    @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+    </style>
+    <!-- kmong-cta:end -->
+<footer class="site">
+  <div class="wrap">
+    <p>QBI × 100% Bonus Depreciation Timing Calculator · 2026–2027 OBBBA rules · No sign-up, no data sent.</p>
+    <p><a href="https://looda0608-art.github.io/">All web tools</a> · <a href="https://looda0608-art.github.io/about.html">About</a> · <a href="https://looda0608-art.github.io/privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="engine.js?v=20261216183424"></script>
+<script src="app.js?v=20261216183424"></script>
+</body>
+</html>
