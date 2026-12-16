@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://looda0608-art.github.io/qbi-bonus-depreciation/sitemap.xml
+Sitemap: https://loodatools.com/qbi-bonus-depreciation/sitemap.xml

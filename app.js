@@ -321,7 +321,7 @@
     ctx.fillText('Effective benefit: ' + pct(r.effectiveRateDec) + ' per $1 of equipment (naive price × bracket = ' + fmt(r.naiveSavings) + ')', 56, 572);
     ctx.fillText('Present value @ ' + pct(inp.rate) + ': December advantage ' + fmtSigned(r.pvDiff) + '  ·  Federal tax estimate only — not tax advice', 56, 604);
     ctx.fillStyle = '#4fd1c5'; ctx.font = '700 19px Arial, sans-serif';
-    ctx.fillText('looda0608-art.github.io/qbi-bonus-depreciation/', 56, 646);
+    ctx.fillText('loodatools.com/qbi-bonus-depreciation/', 56, 646);
     return cv;
   }
 
