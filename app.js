@@ -168,7 +168,9 @@
       sub = 'Total federal income tax over ' + win + ': January ' + fmt(jan.totalTax) + ' vs. December ' + fmt(dec.totalTax) + '. ' + pvPart;
     } else {
       v.classList.add('tie');
-      big = 'Federal tax is a tie: ' + fmt(Math.abs(r.pvDiff)) + ' in timing value decides';
+      big = Math.abs(r.pvDiff) < 0.5
+        ? 'No federal tax difference either way'
+        : 'Federal tax is a tie: ' + fmt(Math.abs(r.pvDiff)) + ' in timing value decides';
       sub = 'Federal income tax over ' + win + ' comes to ' + fmt(dec.totalTax) + ' either way. ' +
         'Present value at ' + pct(inp.rate) + ' favors ' + (r.pvDiff >= 0 ? 'buying in December 2026.' : 'waiting until January 2027.');
     }
