@@ -16,7 +16,31 @@
   }
   function pct(r) { return (Math.round(r * 1000) / 10) + '%'; }
   function esc(s) { return String(s).replace(/[&<>\"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-  function num(id) { var v = Number($(id).value); return isFinite(v) ? v : 0; }
+
+  /* Money fields are typed and shown with thousand separators ($80,000, not 80000). */
+  var MONEY_IDS = ['qbi2026', 'other2026', 'itemized2026', 'itemized2027', 'wages', 'ubia', 'qbi2027', 'other2027', 'price'];
+  function moneyValue(v) { var n = Number(String(v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; }
+  function moneyText(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+  function setMoney(el, n) { if (typeof el === 'string') el = $(el); if (el) el.value = moneyText(n); }
+  /* Re-formats a money field in place and keeps the caret where the user was typing. */
+  function formatMoneyField(el) {
+    var raw = el.value;
+    var digits = raw.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+    if (digits.length > 12) digits = digits.slice(0, 12);
+    var caret = el.selectionStart == null ? raw.length : el.selectionStart;
+    var digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+    var text = digits ? Number(digits).toLocaleString('en-US') : '';
+    if (text === raw) return false;
+    el.value = text;
+    var pos = 0, seen = 0;
+    if (digitsBefore > 0) {
+      while (pos < text.length && seen < digitsBefore) { if (/[0-9]/.test(text.charAt(pos))) seen++; pos++; }
+    }
+    try { el.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+    return true;
+  }
+
+  function num(id) { var el = $(id); return el ? moneyValue(el.value) : 0; }
   function windowName(r) { return r.endYear === 2028 ? '2026–2028' : '2026–' + r.endYear; }
 
   /* Years 2026, 2027, 2028 are always shown one by one; anything after 2028 is folded into a
@@ -53,17 +77,17 @@
   function applyInput(o) {
     $('#status').value = o.status;
     $('#bizType').value = o.isSSTB ? 'sstb' : 'qual';
-    $('#qbi2026').value = o.qbi2026;
-    $('#other2026').value = o.other2026;
+    setMoney('#qbi2026', o.qbi2026);
+    setMoney('#other2026', o.other2026);
     $('#stdToggle').checked = !!o.useStd;
-    $('#itemized2026').value = o.itemized2026;
-    $('#itemized2027').value = o.itemized2027;
-    $('#wages').value = o.wages;
-    $('#ubia').value = o.ubia;
+    setMoney('#itemized2026', o.itemized2026);
+    setMoney('#itemized2027', o.itemized2027);
+    setMoney('#wages', o.wages);
+    setMoney('#ubia', o.ubia);
     $('#outlook').value = o.sameNextYear ? 'same' : 'custom';
-    $('#qbi2027').value = o.qbi2027;
-    $('#other2027').value = o.other2027;
-    $('#price').value = o.price;
+    setMoney('#qbi2027', o.qbi2027);
+    setMoney('#other2027', o.other2027);
+    setMoney('#price', o.price);
     $('#propNew').value = o.isNew ? 'new' : 'used';
     $('#method').value = o.method;
     $('#rate').value = o.rate;
@@ -131,6 +155,20 @@
     return parts.join(' / ');
   }
 
+  /* Writes the verdict line and pulses the panel when the text actually changes, so a recalculation
+   * is visible even when the headline total lands on the same dollar figure. */
+  function setVerdict(big, sub) {
+    var bigEl = $('#verdictBig'), subEl = $('#verdictSub'), box = $('#verdict');
+    var changed = bigEl.textContent !== big || subEl.textContent !== sub;
+    bigEl.textContent = big;
+    subEl.textContent = sub;
+    if (box && changed) {
+      box.classList.remove('bump');
+      void box.offsetWidth;
+      box.classList.add('bump');
+    }
+  }
+
   function renderSticky(r, inp) {
     var bar = $('#stickyBar');
     if (!bar) return;
@@ -148,8 +186,8 @@
   function render(r, inp) {
     renderSticky(r, inp);
     if (r.error) {
-      $('#verdictBig').textContent = 'Pick a different write-off method';
-      $('#verdictSub').textContent = 'Used equipment cannot use 100% bonus depreciation. Choose Section 179 or MACRS.';
+      setVerdict('Pick a different write-off method',
+        'Used equipment cannot use 100% bonus depreciation. Choose Section 179 or MACRS.');
       return;
     }
     var dec = r.dec, jan = r.jan;
@@ -157,25 +195,31 @@
     var v = $('#verdict');
     v.classList.remove('jan', 'tie');
     var big, sub;
+    /* The equipment amount and the 2026 figures are part of the copy, so the line visibly follows
+     * the inputs. Left out, the total difference can land on the same dollar figure for very
+     * different prices and the answer looks frozen. */
+    var on = inp.price > 0 ? ' on ' + fmt(inp.price) + ' of equipment' : '';
+    var y26 = '2026 alone: December ' + fmt(dec.byYear[2026].tax) + ' vs. January ' + fmt(jan.byYear[2026].tax) + '.';
     var pvPart = 'Present value at ' + pct(inp.rate) + ' is ' + fmtSigned(r.pvDiff) +
       (r.pvDiff >= 0 ? ' for December.' : ' for January.');
     if (r.winner === 'dec') {
-      big = 'December 2026 saves ' + fmt(r.diffTotal) + ' more federal tax';
-      sub = 'Total federal income tax over ' + win + ': December ' + fmt(dec.totalTax) + ' vs. January ' + fmt(jan.totalTax) + '. ' + pvPart;
+      big = 'December 2026 saves ' + fmt(r.diffTotal) + ' more federal tax' + on;
+      sub = 'Total federal income tax over ' + win + ': December ' + fmt(dec.totalTax) + ' vs. January ' + fmt(jan.totalTax) + '. ' + y26 + ' ' + pvPart;
     } else if (r.winner === 'jan') {
       v.classList.add('jan');
-      big = 'January 2027 saves ' + fmt(-r.diffTotal) + ' more federal tax';
-      sub = 'Total federal income tax over ' + win + ': January ' + fmt(jan.totalTax) + ' vs. December ' + fmt(dec.totalTax) + '. ' + pvPart;
+      big = 'January 2027 saves ' + fmt(-r.diffTotal) + ' more federal tax' + on;
+      sub = 'Total federal income tax over ' + win + ': January ' + fmt(jan.totalTax) + ' vs. December ' + fmt(dec.totalTax) + '. ' + y26 + ' ' + pvPart;
     } else {
       v.classList.add('tie');
       big = Math.abs(r.pvDiff) < 0.5
-        ? 'No federal tax difference either way'
-        : 'Federal tax is a tie: ' + fmt(Math.abs(r.pvDiff)) + ' in timing value decides';
-      sub = 'Federal income tax over ' + win + ' comes to ' + fmt(dec.totalTax) + ' either way. ' +
-        'Present value at ' + pct(inp.rate) + ' favors ' + (r.pvDiff >= 0 ? 'buying in December 2026.' : 'waiting until January 2027.');
+        ? 'No federal tax difference either way' + on
+        : 'Federal tax is a tie' + on + ': ' + fmt(Math.abs(r.pvDiff)) + ' in timing value decides';
+      sub = 'Federal income tax over ' + win + ' comes to ' + fmt(dec.totalTax) + ' either way. ' + y26 + ' ' +
+        (Math.abs(r.pvDiff) < 0.5
+          ? 'Present value at ' + pct(inp.rate) + ' makes no difference either.'
+          : 'Present value at ' + pct(inp.rate) + ' favors ' + (r.pvDiff >= 0 ? 'buying in December 2026.' : 'waiting until January 2027.'));
     }
-    $('#verdictBig').textContent = big;
-    $('#verdictSub').textContent = sub;
+    setVerdict(big, sub);
     var chead = $('#compareHead');
     if (chead) chead.textContent = 'Federal income tax, ' + win;
 
@@ -450,8 +494,17 @@
     $('#other2027').addEventListener('input', function () { edited27.other = true; });
 
     $$('#calculator input, #calculator select').forEach(function (el) {
-      el.addEventListener('input', function () { recalc(); });
-      el.addEventListener('change', function () { recalc(); });
+      el.addEventListener('input', function () {
+        if (el.type === 'text' && MONEY_IDS.indexOf(el.id) >= 0) formatMoneyField(el);
+        recalc();
+      });
+      el.addEventListener('change', function () {
+        if (el.type === 'text' && MONEY_IDS.indexOf(el.id) >= 0) {
+          if (!/[0-9]/.test(el.value)) el.value = '0';
+          formatMoneyField(el);
+        }
+        recalc();
+      });
     });
     $('#resetBtn').addEventListener('click', function () { applyInput(E.defaults()); recalc(); });
 
