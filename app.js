@@ -15,10 +15,17 @@
     return (n > 0 ? '+$' : '−$') + Math.round(Math.abs(n)).toLocaleString('en-US');
   }
   function pct(r) { return (Math.round(r * 1000) / 10) + '%'; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function esc(s) { return String(s).replace(/[&<>\"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function num(id) { var v = Number($(id).value); return isFinite(v) ? v : 0; }
+  function windowName(r) { return r.endYear === 2028 ? '2026–2028' : '2026–' + r.endYear; }
+
+  /* Years 2026, 2027, 2028 are always shown one by one; anything after 2028 is folded into a
+   * single "2029 and later" line so the tables stay readable when a big loss or a MACRS tail runs on. */
+  var HEAD_YEARS = [2026, 2027, 2028];
 
   /* ----------------------------------------------------------- input */
+  var edited27 = { qbi: false, other: false };
+
   function readInput() {
     var newProp = $('#propNew').value === 'new';
     var method = $('#method').value;
@@ -60,6 +67,7 @@
     $('#propNew').value = o.isNew ? 'new' : 'used';
     $('#method').value = o.method;
     $('#rate').value = o.rate;
+    edited27 = { qbi: false, other: false };
     toggleRows();
   }
 
@@ -72,7 +80,7 @@
     if (used && $('#method').value === 'bonus') $('#method').value = 's179';
     $('#methodHint').textContent = used
       ? 'Used equipment cannot take 100% bonus depreciation. §179 works for qualifying used property (up to the limit and your business income), with 5-year MACRS on the rest.'
-      : 'With 100% bonus depreciation the full cost is deducted in the year the equipment is placed in service — December 31, 2026 vs. January 1, 2027 is the whole game.';
+      : 'With 100% bonus depreciation the full cost is deducted in the year the equipment is placed in service. December 31, 2026 vs. January 1, 2027 is the whole game.';
   }
 
   function toQuery(o) {
@@ -111,39 +119,69 @@
     }).join('') + '</tr>';
   }
 
+  function sumYears(sim, from, to, key) {
+    var t = 0;
+    for (var y = from; y <= to; y++) { if (sim.byYear[y]) t += sim.byYear[y][key]; }
+    return t;
+  }
+
+  function seriesPerYear(sim, endYear, fn) {
+    var parts = HEAD_YEARS.map(function (y) { return fn(sim.byYear[y] || null, y); });
+    if (endYear > 2028) parts.push(fn(null, null));
+    return parts.join(' / ');
+  }
+
+  function renderSticky(r, inp) {
+    var bar = $('#stickyBar');
+    if (!bar) return;
+    if (!r || r.error) { bar.hidden = true; return; }
+    var label, cls = '';
+    if (r.winner === 'dec') { label = 'Dec 2026 saves ' + fmt(r.diffTotal); }
+    else if (r.winner === 'jan') { label = 'Jan 2027 saves ' + fmt(-r.diffTotal); cls = 'jan'; }
+    else { label = 'Federal tax ties'; }
+    $('#sbVerdict').textContent = label;
+    $('#sbPv').textContent = 'PV ' + fmtSigned(r.pvDiff);
+    bar.className = 'sticky-bar' + (cls ? ' ' + cls : '');
+    bar.hidden = false;
+  }
+
   function render(r, inp) {
+    renderSticky(r, inp);
     if (r.error) {
       $('#verdictBig').textContent = 'Pick a different write-off method';
       $('#verdictSub').textContent = 'Used equipment cannot use 100% bonus depreciation. Choose Section 179 or MACRS.';
       return;
     }
     var dec = r.dec, jan = r.jan;
+    var win = windowName(r);
     var v = $('#verdict');
     v.classList.remove('jan', 'tie');
     var big, sub;
+    var pvPart = 'Present value at ' + pct(inp.rate) + ' is ' + fmtSigned(r.pvDiff) +
+      (r.pvDiff >= 0 ? ' for December.' : ' for January.');
     if (r.winner === 'dec') {
-      big = 'Buy by December 31, 2026 — saves ' + fmt(Math.abs(r.diffTotal)) + ' more';
-      sub = 'Two-year federal income tax: December ' + fmt(dec.totalTax) + ' vs. January ' + fmt(jan.totalTax) + '. ' +
-            'Present value at ' + pct(inp.rate) + ': ' + fmtSigned(r.pvDiff) + (r.pvDiff >= 0 ? ' for December.' : ' — waiting wins in present value.');
+      big = 'December 2026 saves ' + fmt(r.diffTotal) + ' more federal tax';
+      sub = 'Total federal income tax over ' + win + ': December ' + fmt(dec.totalTax) + ' vs. January ' + fmt(jan.totalTax) + '. ' + pvPart;
     } else if (r.winner === 'jan') {
       v.classList.add('jan');
-      big = 'Wait until January 2027 — saves ' + fmt(Math.abs(r.diffTotal)) + ' more';
-      sub = 'Two-year federal income tax: January ' + fmt(jan.totalTax) + ' vs. December ' + fmt(dec.totalTax) + '. ' +
-            'Present value at ' + pct(inp.rate) + ': ' + fmtSigned(r.pvDiff) + (r.pvDiff >= 0 ? ' for December.' : ' — waiting wins in present value too.');
+      big = 'January 2027 saves ' + fmt(-r.diffTotal) + ' more federal tax';
+      sub = 'Total federal income tax over ' + win + ': January ' + fmt(jan.totalTax) + ' vs. December ' + fmt(dec.totalTax) + '. ' + pvPart;
     } else {
       v.classList.add('tie');
-      big = 'Federal tax is a tie — ' + fmt(Math.abs(r.pvDiff)) + ' in timing value decides';
-      sub = 'Two-year federal income tax is ' + fmt(dec.totalTax) + ' either way. Present value at ' + pct(inp.rate) + ' favors ' +
-            (r.pvDiff >= 0 ? 'buying in December 2026.' : 'waiting until January 2027.');
+      big = 'Federal tax is a tie: ' + fmt(Math.abs(r.pvDiff)) + ' in timing value decides';
+      sub = 'Federal income tax over ' + win + ' comes to ' + fmt(dec.totalTax) + ' either way. ' +
+        'Present value at ' + pct(inp.rate) + ' favors ' + (r.pvDiff >= 0 ? 'buying in December 2026.' : 'waiting until January 2027.');
     }
     $('#verdictBig').textContent = big;
     $('#verdictSub').textContent = sub;
+    var chead = $('#compareHead');
+    if (chead) chead.textContent = 'Federal income tax, ' + win;
 
     var diffCls = r.diffTotal > 0.5 ? 'pos' : (r.diffTotal < -0.5 ? 'neg' : '');
     var pvCls = r.pvDiff > 0.5 ? 'pos' : (r.pvDiff < -0.5 ? 'neg' : '');
     $('#statGrid').innerHTML = [
-      { k: '2-yr federal tax — Dec 2026', v: fmt(dec.totalTax), s: '2026 ' + fmt(dec.year2026.tax) + ' + 2027 ' + fmt(dec.year2027.tax), c: '' },
-      { k: '2-yr federal tax — Jan 2027', v: fmt(jan.totalTax), s: '2026 ' + fmt(jan.year2026.tax) + ' + 2027 ' + fmt(jan.year2027.tax), c: '' },
+      { k: 'Federal tax ' + win + ' · Dec 2026', v: fmt(dec.totalTax), s: '2026 ' + fmt(dec.byYear[2026].tax) + ' + 2027 ' + fmt(dec.byYear[2027].tax) + ' + 2028 ' + fmt(dec.byYear[2028].tax), c: '' },
+      { k: 'Federal tax ' + win + ' · Jan 2027', v: fmt(jan.totalTax), s: '2026 ' + fmt(jan.byYear[2026].tax) + ' + 2027 ' + fmt(jan.byYear[2027].tax) + ' + 2028 ' + fmt(jan.byYear[2028].tax), c: '' },
       { k: 'December advantage', v: (r.diffTotal >= 0 ? '+' : '−') + fmt(Math.abs(r.diffTotal)), s: r.winner === 'dec' ? 'December costs less' : (r.winner === 'jan' ? 'January costs less' : 'No tax difference'), c: diffCls },
       { k: 'Present value @ ' + pct(inp.rate), v: (r.pvDiff >= 0 ? '+' : '−') + fmt(Math.abs(r.pvDiff)), s: 'Dec 31, 2026 dollars, incl. cash timing', c: pvCls }
     ].map(function (t) {
@@ -151,22 +189,42 @@
     }).join('');
 
     // compare table
+    function tri(label, a, b, d, cls) {
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td>' +
+        '<td data-k="Dec">' + a + '</td><td data-k="Jan">' + b + '</td><td data-k="Diff">' + d + '</td></tr>';
+    }
     var rows = '';
-    rows += '<tr class="hl"><td>2026 federal income tax</td><td>' + fmt(dec.year2026.tax) + '</td><td>' + fmt(jan.year2026.tax) + '</td><td>' + fmtSigned(jan.year2026.tax - dec.year2026.tax) + '</td></tr>';
-    rows += '<tr class="hl"><td>2027 federal income tax</td><td>' + fmt(dec.year2027.tax) + '</td><td>' + fmt(jan.year2027.tax) + '</td><td>' + fmtSigned(jan.year2027.tax - dec.year2027.tax) + '</td></tr>';
-    rows += '<tr class="hl win"><td>Total 2026 + 2027 federal income tax</td><td>' + fmt(dec.totalTax) + '</td><td>' + fmt(jan.totalTax) + '</td><td>' + fmtSigned(r.diffTotal) + '</td></tr>';
-    rows += '<tr class="sub-row"><td>Present value at ' + pct(inp.rate) + ' (Dec 31, 2026)</td><td>' + fmt(r.pvDec) + '</td><td>' + fmt(r.pvJan) + '</td><td>' + fmtSigned(r.pvDiff) + '</td></tr>';
-    rows += '<tr><td>Equipment deduction taken — 2026 / 2027</td><td>' + fmt(dec.equip2026) + ' / ' + fmt(dec.equip2027) + '</td><td>' + fmt(jan.equip2026) + ' / ' + fmt(jan.equip2027) + '</td><td>—</td></tr>';
-    rows += '<tr><td>QBI deduction (§199A) — 2026 / 2027</td><td>' + fmt(dec.year2026.qbiDed) + ' / ' + fmt(dec.year2027.qbiDed) + '</td><td>' + fmt(jan.year2026.qbiDed) + ' / ' + fmt(jan.year2027.qbiDed) + '</td><td>' + fmtSigned((jan.year2026.qbiDed + jan.year2027.qbiDed) - (dec.year2026.qbiDed + dec.year2027.qbiDed)) + '</td></tr>';
-    rows += '<tr><td>Total tax saved vs. buying nothing</td><td>' + fmt(r.benefitDec) + '</td><td>' + fmt(r.benefitJan) + '</td><td>' + fmtSigned(r.benefitJan - r.benefitDec) + '</td></tr>';
-    rows += '<tr class="sub-row"><td>Effective benefit per $1 of equipment</td><td>' + pct(r.effectiveRateDec) + '</td><td>' + pct(r.effectiveRateJan) + '</td><td>—</td></tr>';
-    rows += '<tr class="sub-row"><td>“Naive” saving = price × 2026 marginal bracket (' + pct(r.base.year2026.marginal) + ')</td><td colspan="3">' + fmt(r.naiveSavings) + ' — ignoring the §199A side effect</td></tr>';
+    HEAD_YEARS.forEach(function (y) {
+      rows += tri(y + ' federal income tax', fmt(dec.byYear[y].tax), fmt(jan.byYear[y].tax), fmtSigned(jan.byYear[y].tax - dec.byYear[y].tax), 'hl');
+    });
+    if (r.endYear > 2028) {
+      var n = r.endYear - 2028;
+      var ld = sumYears(dec, 2029, r.endYear, 'tax'), lj = sumYears(jan, 2029, r.endYear, 'tax');
+      rows += tri('2029–' + r.endYear + ' federal income tax (' + n + ' year' + (n > 1 ? 's' : '') + ')', fmt(ld), fmt(lj), fmtSigned(lj - ld), 'sub-row');
+    }
+    rows += tri('<strong>Total federal income tax ' + win + '</strong>', fmt(dec.totalTax), fmt(jan.totalTax), fmtSigned(r.diffTotal), 'hl win');
+    rows += tri('Present value at ' + pct(inp.rate) + ' (Dec 31, 2026)', fmt(r.pvDec), fmt(r.pvJan), fmtSigned(r.pvDiff), 'sub-row');
+    rows += tri('Equipment deduction taken' + (r.endYear > 2028 ? ': 2026 / 2027 / 2028 / 2029+' : ': 2026 / 2027 / 2028'),
+      seriesPerYear(dec, r.endYear, function (row, y) { return y ? fmt(row.equipDed) : fmt(sumYears(dec, 2029, r.endYear, 'equipDed')); }),
+      seriesPerYear(jan, r.endYear, function (row, y) { return y ? fmt(row.equipDed) : fmt(sumYears(jan, 2029, r.endYear, 'equipDed')); }), '–', 'multi');
+    rows += tri('QBI deduction (§199A)' + (r.endYear > 2028 ? ': 2026 / 2027 / 2028 / 2029+' : ': 2026 / 2027 / 2028'),
+      seriesPerYear(dec, r.endYear, function (row, y) { return y ? fmt(row.qbiDed) : fmt(sumYears(dec, 2029, r.endYear, 'qbiDed')); }),
+      seriesPerYear(jan, r.endYear, function (row, y) { return y ? fmt(row.qbiDed) : fmt(sumYears(jan, 2029, r.endYear, 'qbiDed')); }),
+      fmtSigned((jan.byYear[2026].qbiDed + jan.byYear[2027].qbiDed + jan.byYear[2028].qbiDed + sumYears(jan, 2029, r.endYear, 'qbiDed')) -
+                (dec.byYear[2026].qbiDed + dec.byYear[2027].qbiDed + dec.byYear[2028].qbiDed + sumYears(dec, 2029, r.endYear, 'qbiDed'))), 'multi');
+    if (dec.carryOut < -0.5 || jan.carryOut < -0.5) {
+      rows += tri('Unused loss still carried after ' + r.endYear + ' (not counted above)', fmt(dec.carryOut), fmt(jan.carryOut), '–', 'sub-row');
+    }
+    rows += tri('Total tax saved vs. buying nothing', fmt(r.benefitDec), fmt(r.benefitJan), fmtSigned(r.benefitJan - r.benefitDec));
+    rows += tri('Effective benefit per $1 of equipment', pct(r.effectiveRateDec), pct(r.effectiveRateJan), '–', 'sub-row');
+    rows += '<tr class="sub-row"><td>“Naive” saving = price × 2026 marginal bracket (' + pct(r.base.byYear[2026].marginal) + ')</td><td colspan="3">' + fmt(r.naiveSavings) + ' (ignoring the §199A side effect)</td></tr>';
     $('#compareBody').innerHTML = rows;
 
     // detail table
-    var y = [dec.year2026, dec.year2027, jan.year2026, jan.year2027];
-    function col(fn) { return y.map(fn); }
+    var cols = [dec.byYear[2026], dec.byYear[2027], dec.byYear[2028], jan.byYear[2026], jan.byYear[2027], jan.byYear[2028]];
+    function col(fn) { return cols.map(fn); }
     var d = '';
+    d += detailRow('Loss carried in from the prior year', col(function (x) { return x.carryIn < -0.5 ? fmt(x.carryIn) : '$0'; }), 'sub-row');
     d += detailRow('Equipment deduction', col(function (x) { return fmt(x.equipDed); }), 'hl');
     d += detailRow('QBI before equipment deduction', col(function (x) { return fmt(x.qbiBefore); }));
     d += detailRow('QBI after equipment deduction', col(function (x) { return fmt(x.qbiAfter); }));
@@ -191,53 +249,77 @@
     renderWhy(r, inp);
   }
 
+  function yearPhaseLine(sim, years) {
+    return years.map(function (y) {
+      var x = sim.byYear[y];
+      return y + ' ' + pct(x.qbiDetail.applicablePct) + ' (taxable income ' + fmt(x.tiBefore) + ' before QBI)';
+    }).join(', ');
+  }
+
   function renderWhy(r, inp) {
     var cards = [];
     var dec = r.dec, jan = r.jan;
+    var years = HEAD_YEARS.filter(function (y) { return y <= r.endYear; });
     var naiveGap = r.naiveSavings - r.benefitDec;
     cards.push({
       t: 'The §199A side effect',
-      d: 'Your 2026 bracket is ' + pct(r.base.year2026.marginal) + ', so price × bracket looks like ' + fmt(r.naiveSavings) + '. But the equipment deduction also cuts QBI, and 20% of it disappears from your QBI deduction. Buying in December really saves ' + fmt(r.benefitDec) + ' — an effective ' + pct(r.effectiveRateDec) + ' of the price' + (naiveGap > 1 ? ' (' + fmt(naiveGap) + ' less).' : '.')
+      d: 'Your 2026 bracket is ' + pct(r.base.byYear[2026].marginal) + ', so price × bracket looks like ' + fmt(r.naiveSavings) + '. But the equipment deduction also cuts QBI, and 20% of it disappears from your QBI deduction. Buying in December really saves ' + fmt(r.benefitDec) + ', an effective ' + pct(r.effectiveRateDec) + ' of the price' + (naiveGap > 1 ? ' (' + fmt(naiveGap) + ' less).' : '.')
     });
     if (inp.isSSTB) {
-      var ap26 = dec.year2026.qbiDetail.applicablePct, ap27 = jan.year2027.qbiDetail.applicablePct;
       cards.push({
-        t: 'SSTB phase-out check',
-        d: 'As an SSTB your QBI deduction starts to disappear once taxable income passes the threshold ($403,500 joint / $201,750 other for 2026; $416,600 / $208,300 for 2027) and is gone $150,000 ($75,000) later. In the December plan, 2026 taxable income before QBI is ' + fmt(dec.year2026.tiBefore) + ' (' + pct(ap26) + ' through the phase-in); in the January plan, 2026 is ' + fmt(jan.year2026.tiBefore) + ' (' + pct(ap27) + ').'
+        t: 'SSTB phase-out, year by year',
+        d: 'As an SSTB your QBI deduction fades between the threshold ($403,500 joint / $201,750 other for 2026, $416,600 / $208,300 for 2027) and $150,000 ($75,000) above it, then disappears. The percentages below are the same ones the table shows in the §199A phase-in row. December plan: ' +
+          yearPhaseLine(dec, years) + '. January plan: ' + yearPhaseLine(jan, years) +
+          '. At 0% the full 20% is allowed; at 100% the wage limit or the SSTB rule has taken all of it.'
       });
-    } else if (dec.year2026.qbiDetail.wageLimit < dec.year2026.qbiDetail.tentative || jan.year2027.qbiDetail.wageLimit < jan.year2027.qbiDetail.tentative) {
+    } else if (dec.byYear[2026].qbiDetail.wageLimit < dec.byYear[2026].qbiDetail.tentative || jan.byYear[2027].qbiDetail.wageLimit < jan.byYear[2027].qbiDetail.tentative) {
       cards.push({
         t: 'W-2 wage / UBIA limit is binding',
         d: 'Above the threshold your QBI deduction is capped at the greater of 50% of W-2 wages or 25% of W-2 wages + 2.5% of UBIA. The new equipment adds its full cost to UBIA once placed in service. With limited wages, pushing 2026 taxable income back under the threshold can be worth far more than the bracket difference.'
       });
     }
-    var carry = dec.carryForward;
-    if (carry < 0) {
-      cards.push({ t: 'Negative QBI carries forward', d: 'The December write-off pushes 2026 QBI to a loss of ' + fmt(carry) + ', which reduces 2027 QBI by the same amount. The deduction is not lost — it shifts into 2027.' });
-    }
-    if (inp.sameNextYear) {
+    if (dec.byYear[2026].qbiAfter < -0.5 || jan.byYear[2027].qbiAfter < -0.5) {
+      var d26 = dec.byYear[2026].qbiAfter, d27 = jan.byYear[2027].qbiAfter;
+      var trail = 'December plan: 2026 QBI after the write-off is ' + fmt(d26) + ', which carries into 2027' +
+        (dec.byYear[2027].qbiAfter < -0.5 ? ' and on into 2028' : ' and is used up there') + '. ' +
+        'January plan: 2027 QBI after the write-off is ' + fmt(d27) + ', which carries into 2028' +
+        (jan.byYear[2028] && jan.byYear[2028].qbiAfter < -0.5 ? ' and beyond' : ' and is used up there') + '.';
+      var big = Math.max(-d26, -d27);
       cards.push({
-        t: 'Bracket creep slightly favors the later year',
-        d: '2027 brackets and thresholds are inflation-adjusted (24% bracket ends at ' + fmt(inp.status === 'MFJ' ? 416650 : 208325) + ' instead of ' + fmt(inp.status === 'MFJ' ? 403550 : 201775) + '). All else equal, that makes the same deduction slightly cheaper in 2027 — only the §199A and bracket effects decide which year wins.'
+        t: 'Both plans now run until the loss is used',
+        d: trail + ' The comparison covers ' + windowName(r) + ' so neither plan loses part of its deduction at the edge of the window.' +
+          (big > 313000 ? ' One caveat: a business loss above the §461(l) limit ($313,000 single / $626,000 joint for 2026) is only usable in later years, and this calculator does not model that, so treat the benefit of a loss that large as an upper bound.' : '')
       });
-    } else {
+    }
+    if (inp.method === 'macrs' || (inp.method === 's179' && !inp.isNew)) {
       cards.push({
-        t: '2026 vs 2027 rates',
-        d: 'Your 2026 marginal bracket is ' + pct(dec.year2026.marginal) + ' (after the write-off) and your 2027 bracket is ' + pct(jan.year2027.marginal) + '. A higher 2027 rate favors waiting; a lower one favors buying in December.'
+        t: '5-year MACRS on all six years',
+        d: 'MACRS uses 20%, 32%, 19.2%, 11.52%, 11.52% and 5.76% over six tax years, so the window runs to ' + r.endYear + ' and every remaining percentage is counted for both plans. December plan total deductions ' + fmt(dec.equipTotal) + ', January plan ' + fmt(jan.equipTotal) + ', each on a ' + fmt(inp.price) + ' purchase. Later years are taxed with the 2027 table.'
       });
     }
     cards.push({
       t: 'Time value of money',
-      d: 'A December purchase takes the deduction one tax year earlier — the tax saving arrives with the 2026 return (paid around April 2027) instead of the 2027 return (April 2028). At ' + pct(inp.rate) + ' that timing is worth ' + fmtSigned(r.pvDiff - (jan.totalTax - dec.totalTax)) + ' in present value, net of the January buyer keeping the cash one extra month.'
+      d: 'A December purchase takes the deduction one tax year earlier, so the tax saving arrives with the 2026 return (paid around April 2027) instead of the 2027 return (April 2028). At ' + pct(inp.rate) + ' that timing is worth ' + fmtSigned(r.pvDiff - (jan.totalTax - dec.totalTax)) + ' in present value, net of the January buyer keeping the cash one extra month.'
     });
-    $('#why').innerHTML = cards.slice(0, 4).map(function (c) {
+    if (inp.sameNextYear) {
+      cards.push({
+        t: 'Bracket creep slightly favors the later year',
+        d: '2027 brackets and thresholds are inflation-adjusted (the 24% bracket ends at ' + fmt(inp.status === 'MFJ' ? 416650 : 208325) + ' instead of ' + fmt(inp.status === 'MFJ' ? 403550 : 201775) + '). All else equal, that makes the same deduction slightly cheaper in 2027, so only the §199A and bracket effects decide which year wins.'
+      });
+    } else {
+      cards.push({
+        t: '2026 vs 2027 rates',
+        d: 'Your 2026 marginal bracket is ' + pct(dec.byYear[2026].marginal) + ' (after the write-off) and your 2027 bracket is ' + pct(jan.byYear[2027].marginal) + '. A higher 2027 rate favors waiting; a lower one favors buying in December.'
+      });
+    }
+    $('#why').innerHTML = cards.map(function (c) {
       return '<div class="whycard"><div class="t">' + esc(c.t) + '</div><div class="d">' + esc(c.d) + '</div></div>';
     }).join('');
 
     var msg = '';
     if (inp.price > 0) {
       msg = '<strong>Quick check:</strong> a $1,000 write-off in your situation is worth about ' + fmt(r.effectiveRateDec * 1000) + ' (' + pct(r.effectiveRateDec) + ') in December' +
-        (r.winner === 'dec' ? ' — and the December timing adds ' + fmt(r.diffTotal) + ' over waiting.' : (r.winner === 'jan' ? ' — but waiting for 2027 is ' + fmt(Math.abs(r.diffTotal)) + ' better on your numbers.' : ' — the same as waiting.'));
+        (r.winner === 'dec' ? ', and the December timing adds ' + fmt(r.diffTotal) + ' over waiting.' : (r.winner === 'jan' ? ', but waiting for 2027 is ' + fmt(Math.abs(r.diffTotal)) + ' better on your numbers.' : ', the same as waiting.'));
     } else {
       msg = 'Enter an equipment cost to compare the two timing options.';
     }
@@ -247,16 +329,18 @@
   /* ----------------------------------------------------------- outputs */
   function summaryText(r, inp) {
     if (r.error) return '';
+    var win = windowName(r);
     var L = [];
-    L.push('QBI × 100% Bonus Depreciation — December 2026 vs January 2027');
+    L.push('QBI × 100% Bonus Depreciation · December 2026 vs January 2027');
     L.push('Filing: ' + E.FILING_LABEL[inp.status] + (inp.isSSTB ? ' · SSTB' : ' · qualified business'));
     L.push('Equipment: ' + fmt(inp.price) + ' · ' + (inp.isNew ? 'new' : 'used') + ' · ' + E.METHOD_LABEL[inp.method]);
     L.push('2026 QBI ' + fmt(inp.qbi2026) + ' · other income ' + fmt(inp.other2026) + ' · 2027 QBI ' + fmt(inp.qbi2027));
-    L.push('— Buy in Dec 2026: 2-year federal tax ' + fmt(r.dec.totalTax) + ' (2026 ' + fmt(r.dec.year2026.tax) + ' + 2027 ' + fmt(r.dec.year2027.tax) + ')');
-    L.push('— Buy in Jan 2027: 2-year federal tax ' + fmt(r.jan.totalTax) + ' (2026 ' + fmt(r.jan.year2026.tax) + ' + 2027 ' + fmt(r.jan.year2027.tax) + ')');
-    L.push(r.winner === 'dec' ? '→ December 2026 saves ' + fmt(r.diffTotal) + ' more' : (r.winner === 'jan' ? '→ January 2027 saves ' + fmt(-r.diffTotal) + ' more' : '→ Tax is a tie; PV favors ' + (r.pvDiff >= 0 ? 'December' : 'January')));
+    L.push('Buy in Dec 2026: federal tax ' + win + ' ' + fmt(r.dec.totalTax) + ' (' + HEAD_YEARS.map(function (y) { return y + ' ' + fmt(r.dec.byYear[y].tax); }).join(' + ') + ')');
+    L.push('Buy in Jan 2027: federal tax ' + win + ' ' + fmt(r.jan.totalTax) + ' (' + HEAD_YEARS.map(function (y) { return y + ' ' + fmt(r.jan.byYear[y].tax); }).join(' + ') + ')');
+    L.push(r.winner === 'dec' ? 'December 2026 saves ' + fmt(r.diffTotal) + ' more' : (r.winner === 'jan' ? 'January 2027 saves ' + fmt(-r.diffTotal) + ' more' : 'Tax is a tie; PV favors ' + (r.pvDiff >= 0 ? 'December' : 'January')));
     L.push('Effective benefit per $1 of equipment: ' + pct(r.effectiveRateDec) + ' (naive price × bracket = ' + fmt(r.naiveSavings) + ')');
     L.push('Present value @ ' + pct(inp.rate) + ': December advantage ' + fmtSigned(r.pvDiff));
+    if (r.endYear > 2028) L.push('Window extended to ' + r.endYear + ' to carry the loss / depreciation tail to the end.');
     L.push('Estimate only, not tax advice · ' + location.origin + '/qbi-bonus-depreciation/');
     return L.join('\n');
   }
@@ -292,8 +376,8 @@
     ctx.fillStyle = '#4fd1c5'; ctx.font = '700 22px Arial, sans-serif';
     ctx.fillText('QBI × 100% BONUS DEPRECIATION · 2026–2027', 56, 66);
     ctx.fillStyle = '#e7eef8'; ctx.font = '800 46px Arial, sans-serif';
-    var title = r.winner === 'dec' ? 'Buy in December 2026 — saves ' + fmt(r.diffTotal) + ' more'
-      : (r.winner === 'jan' ? 'Wait until January 2027 — saves ' + fmt(-r.diffTotal) + ' more' : 'A federal tax tie — timing value decides');
+    var title = r.winner === 'dec' ? 'Buy in December 2026: saves ' + fmt(r.diffTotal) + ' more'
+      : (r.winner === 'jan' ? 'Wait until January 2027: saves ' + fmt(-r.diffTotal) + ' more' : 'A federal tax tie: timing value decides');
     fitText(ctx, title, 1088, 46, 800); ctx.fillText(title, 56, 126);
     ctx.fillStyle = '#93a4bd'; ctx.font = '400 21px Arial, sans-serif';
     ctx.fillText(E.FILING_LABEL[inp.status] + (inp.isSSTB ? ' · SSTB' : ' · qualified business') + ' · Equipment ' + fmt(inp.price) + ' · ' + (inp.isNew ? 'new' : 'used'), 56, 166);
@@ -305,21 +389,22 @@
       ctx.fillStyle = '#6b7c96'; ctx.font = '400 18px Arial, sans-serif'; ctx.fillText(tag, x + 30, 280);
       ctx.fillStyle = '#e7eef8'; ctx.font = '800 40px Arial, sans-serif'; ctx.fillText(fmt(sim.totalTax), x + 30, 334);
       ctx.fillStyle = '#93a4bd'; ctx.font = '400 18px Arial, sans-serif';
-      ctx.fillText('2-year federal income tax', x + 30, 362);
+      ctx.fillText('federal income tax, ' + windowName(r), x + 30, 362);
       ctx.fillStyle = '#4fd1c5'; ctx.font = '700 19px Arial, sans-serif';
-      ctx.fillText('2026: ' + fmt(sim.year2026.tax), x + 30, 412);
-      ctx.fillText('2027: ' + fmt(sim.year2027.tax), x + 30, 442);
+      HEAD_YEARS.forEach(function (y, i) {
+        ctx.fillText(y + ': ' + fmt(sim.byYear[y].tax), x + 30, 398 + i * 26);
+      });
       ctx.fillStyle = '#93a4bd'; ctx.font = '400 18px Arial, sans-serif';
-      ctx.fillText('QBI deduction: ' + fmt(sim.year2026.qbiDed) + ' / ' + fmt(sim.year2027.qbiDed), x + 30, 478);
+      ctx.fillText('QBI deduction: ' + HEAD_YEARS.map(function (y) { return fmt(sim.byYear[y].qbiDed); }).join(' / '), x + 30, 488);
       ctx.fillStyle = '#e7eef8'; ctx.font = '700 18px Arial, sans-serif';
-      ctx.fillText('Equipment deduction: ' + fmt(sim.equip2026) + ' (2026) / ' + fmt(sim.equip2027) + ' (2027)', x + 30, 506);
+      ctx.fillText('Equipment deduction: ' + HEAD_YEARS.map(function (y) { return fmt(sim.byYear[y].equipDed); }).join(' / '), x + 30, 514);
     }
     panel(56, 'Buy in December 2026', r.dec, '#4fd1c5', 'Placed in service Dec 31, 2026');
     panel(620, 'Wait → January 2027', r.jan, '#60a5fa', 'Placed in service Jan 2027');
 
     ctx.fillStyle = '#93a4bd'; ctx.font = '400 20px Arial, sans-serif';
     ctx.fillText('Effective benefit: ' + pct(r.effectiveRateDec) + ' per $1 of equipment (naive price × bracket = ' + fmt(r.naiveSavings) + ')', 56, 572);
-    ctx.fillText('Present value @ ' + pct(inp.rate) + ': December advantage ' + fmtSigned(r.pvDiff) + '  ·  Federal tax estimate only — not tax advice', 56, 604);
+    ctx.fillText('Present value @ ' + pct(inp.rate) + ': December advantage ' + fmtSigned(r.pvDiff) + '  ·  Federal tax estimate only, not tax advice', 56, 604);
     ctx.fillStyle = '#4fd1c5'; ctx.font = '700 19px Arial, sans-serif';
     ctx.fillText('loodatools.com/qbi-bonus-depreciation/', 56, 646);
     return cv;
@@ -350,11 +435,31 @@
     applyInput(q);
     recalc(false);
 
+    // 'Different' 2027 outlook starts from the numbers already on screen, so the verdict does not
+    // flip the moment the field appears. Once the user edits a 2027 field, their number wins.
+    $('#outlook').addEventListener('change', function () {
+      if (this.value === 'custom') {
+        if (!edited27.qbi) $('#qbi2027').value = $('#qbi2026').value;
+        if (!edited27.other) $('#other2027').value = $('#other2026').value;
+      }
+      recalc();
+    });
+    $('#qbi2027').addEventListener('input', function () { edited27.qbi = true; });
+    $('#other2027').addEventListener('input', function () { edited27.other = true; });
+
     $$('#calculator input, #calculator select').forEach(function (el) {
       el.addEventListener('input', function () { recalc(); });
       el.addEventListener('change', function () { recalc(); });
     });
     $('#resetBtn').addEventListener('click', function () { applyInput(E.defaults()); recalc(); });
+
+    var bar = $('#stickyBar');
+    if (bar) {
+      bar.addEventListener('click', function () {
+        var target = document.getElementById('results');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     $('#copyBtn').addEventListener('click', function () {
       if (current) copyText(summaryText(current.r, current.inp), $('#copyMsg'), 'Summary copied!');

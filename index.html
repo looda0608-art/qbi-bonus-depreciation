@@ -23,9 +23,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://loodatools.com/qbi-bonus-depreciation/og.png">
 <meta name="twitter:title" content="December or January equipment purchase? QBI × 100% Bonus Depreciation Calculator">
-<meta name="twitter:description" content="Compare the two-year federal tax of buying equipment in Dec 2026 vs Jan 2027, including the §199A QBI deduction loss that cuts the real benefit.">
+<meta name="twitter:description" content="Compare the federal tax of buying equipment in Dec 2026 vs Jan 2027 across 2026–2028, including the §199A QBI deduction loss that cuts the real benefit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E%E2%86%98%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261216183424">
+<link rel="stylesheet" href="style.css?v=20261217193000">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,10 +38,10 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
-      "description": "Compares the two-year federal income tax of placing business equipment in service in December 2026 versus January 2027 under OBBBA rules: permanent 100% bonus depreciation (§168(k)), the Section 179 dollar limit, the 20% QBI deduction (§199A) with the W-2 wage/UBIA limit, the SSTB phase-out, 2026–2027 brackets and the $400/$415 minimum QBI deduction.",
+      "description": "Compares the federal income tax from 2026 to 2028 of placing business equipment in service in December 2026 versus January 2027 under OBBBA rules: permanent 100% bonus depreciation (§168(k)), the Section 179 dollar limit, the 20% QBI deduction (§199A) with the W-2 wage/UBIA limit, the SSTB phase-out, 2026–2027 brackets and the $400/$415 minimum QBI deduction.",
       "isAccessibleForFree": true,
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-17",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -52,7 +52,7 @@
         "Permanent 100% bonus depreciation under §168(k) (OBBBA §70301)",
         "Section 179 expensing limit 2026 $2,560,000 / 2027 $2,640,000 with phase-out",
         "§199A QBI deduction including W-2 wage / UBIA limit, SSTB phase-out and $400/$415 minimum",
-        "Negative QBI carryforward and 5-year MACRS comparison for electing out",
+        "Negative QBI carryforward and 5-year MACRS compared over every year they touch, 2026 to 2033",
         "Shareable link, copyable summary and PNG result card"
       ]
     },
@@ -212,8 +212,9 @@
 
   <section class="hero">
     <p class="eyebrow">OBBBA 2026–2027 · §168(k) · §179 · §199A</p>
+    <p class="asof"><span class="asof-pill">Rates checked 17 Dec 2026 · v2</span></p>
     <h1>Business equipment: buy it in <span class="hl">December</span> or wait for <span class="hl">January</span>?</h1>
-    <p class="lede">100% bonus depreciation is now permanent, so the percentage is the same in 2026 and 2027. What changes is <strong>which year's brackets and QBI deduction</strong> absorb the write-off — and a big purchase also shrinks your 20% §199A deduction. Enter your numbers to see the real two-year federal tax difference.</p>
+    <p class="lede">100% bonus depreciation is now permanent, so the percentage is the same in 2026 and 2027. What changes is <strong>which year's brackets and QBI deduction</strong> absorb the write-off — and a big purchase also shrinks your 20% §199A deduction. Enter your numbers to see the real federal tax difference over 2026–2028.</p>
     <div class="hero-meta">
       <span>✓ 100% bonus depreciation (permanent)</span>
       <span>✓ §179 limits: $2.56M / $2.64M</span>
@@ -353,7 +354,7 @@
 
     <div class="card">
       <div class="card-head">
-        <h3>December 2026 vs. January 2027 — side by side</h3>
+        <h3>December 2026 vs. January 2027, side by side</h3>
         <div class="btns">
           <button id="copyBtn" class="btn small" type="button">Copy summary</button>
           <button id="linkBtn" class="btn small" type="button">Copy share link</button>
@@ -364,7 +365,7 @@
       <div class="tablewrap">
         <table id="compareTable" class="tbl">
           <thead>
-            <tr><th>Two-year federal income tax</th><th>Buy in Dec 2026</th><th>Wait → Jan 2027</th><th>Difference</th></tr>
+            <tr><th id="compareHead">Federal income tax, 2026–2028</th><th>Buy in Dec 2026</th><th>Wait → Jan 2027</th><th>Difference</th></tr>
           </thead>
           <tbody id="compareBody"></tbody>
         </table>
@@ -378,11 +379,12 @@
       <div class="tablewrap">
         <table id="detailTable" class="tbl detail">
           <thead>
-            <tr><th>Line</th><th>Dec 2026 <span class="dim">2026</span></th><th>Dec 2026 <span class="dim">2027</span></th><th>Jan 2027 <span class="dim">2026</span></th><th>Jan 2027 <span class="dim">2027</span></th></tr>
+            <tr><th>Line</th><th>Dec 2026 <span class="dim">2026</span></th><th>Dec 2026 <span class="dim">2027</span></th><th>Dec 2026 <span class="dim">2028</span></th><th>Jan 2027 <span class="dim">2026</span></th><th>Jan 2027 <span class="dim">2027</span></th><th>Jan 2027 <span class="dim">2028</span></th></tr>
           </thead>
           <tbody id="detailBody"></tbody>
         </table>
       </div>
+      <p class="footnote">Years after 2028 are projected with the 2027 brackets. The phase-in row reads 0% when no limit applies and 100% when the W-2 wage limit or the SSTB rule has removed the whole deduction.</p>
     </div>
 
     <div class="card">
@@ -420,17 +422,18 @@
     <h2>How the calculator works</h2>
     <ol class="steps">
       <li><strong>Two scenarios, one price.</strong> In <em>Dec 2026</em> the equipment is placed in service on or before Dec 31, 2026, so the write-off lands in 2026. In <em>Jan 2027</em> it is placed in service in 2027, so the write-off lands in 2027.</li>
-      <li><strong>The equipment deduction reduces QBI.</strong> 2026 QBI after the purchase = 2026 QBI before the purchase − this year's equipment deduction. If that goes negative, the negative QBI carries forward and reduces 2027 QBI.</li>
+      <li><strong>The equipment deduction reduces QBI.</strong> 2026 QBI after the purchase = 2026 QBI before the purchase − this year's equipment deduction. If that goes negative, the negative QBI carries into the next year and keeps reducing QBI until it is used up.</li>
       <li><strong>§199A deduction</strong> is computed on the adjusted QBI: 20% of QBI, capped at 20% of taxable income before the QBI deduction; above the threshold the W-2 wage / UBIA limit phases in (greater of 50% of W-2 wages, or 25% of W-2 wages + 2.5% of UBIA); an SSTB loses a slice of its QBI, wages and UBIA inside the phase-in range and all of it above the range; the $400/$415 minimum applies only when aggregate QBI is at least $1,000/$1,030.</li>
       <li><strong>Federal income tax</strong> is computed with the 2026 and 2027 bracket tables on taxable income after the QBI deduction. UBIA includes the new equipment's full cost in the year it is placed in service and after (UBIA is not reduced by depreciation).</li>
-      <li><strong>Compare the total of 2026 + 2027 tax.</strong> The present-value line discounts the 2026 tax 3.5 months and the 2027 tax 15.5 months to Dec 31, 2026 and credits the January buyer with holding the cash one month longer.</li>
+      <li><strong>Compare the whole window, not one year.</strong> Both plans run from 2026 through the year their deductions and any carried loss are used up, and that is at least 2026–2028. A January purchase therefore gets its 2028 depreciation and its 2028 loss carryforward counted exactly like December's 2027, and a 5-year MACRS election is followed through all six years. The present-value line discounts each year's tax to Dec 31, 2026 (2026 tax 3.5 months, 2027 tax 15.5 months, 2028 tax 27.5 months) and credits the January buyer with holding the cash one month longer.</li>
     </ol>
     <h3>Assumptions &amp; limits</h3>
     <ul class="limits">
       <li>Federal income tax only — no state tax. Many states (e.g., California, New York) do not conform to bonus depreciation, so state timing can differ.</li>
       <li>One business, one equipment purchase. QBI from other businesses, REIT dividends, PTP income, capital gains, the 20% taxable-income cap on net capital gain, SE tax, NIIT, AMT and credits other than §199A are not modelled.</li>
-      <li>The §179 income limit is approximated by the business's QBI before the deduction; the remainder, if any, of new property gets 100% bonus depreciation and of used property gets 5-year MACRS (200% DB, half-year: 20% / 32%).</li>
-      <li>The §461(l) excess business loss limitation is not modelled. Business losses are assumed usable against the other income entered.</li>
+      <li>Years after 2027 are projected: 2028 and later use the 2027 brackets, standard deduction and §199A thresholds, and your 2027 business income. Real 2028 figures will be indexed a little higher, which moves both plans by nearly the same amount.</li>
+      <li>The §179 income limit is approximated by the business's QBI before the deduction; the remainder, if any, of new property gets 100% bonus depreciation and of used property gets 5-year MACRS (200% DB, half-year: 20% / 32% / 19.2% / 11.52% / 11.52% / 5.76%).</li>
+      <li>The §461(l) excess business loss limitation is not modelled. Business losses are assumed usable against the other income entered, and a negative QBI carries into the next year. If the purchase creates a loss above $313,000 single / $626,000 joint, part of it would be limited to later years and the benefit shown here becomes an upper bound.</li>
       <li>Equipment must actually be placed in service (delivered, installed, ready for use) by Dec 31 to count in 2026. Ordering or paying a deposit is not enough.</li>
       <li>The calculator is an educational estimate, not tax or legal advice. Confirm with your CPA before committing.</li>
     </ul>
@@ -625,6 +628,14 @@
 <style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-row a{color:inherit;text-decoration:underline;text-underline-offset:2px}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
 <!-- eat:end -->
 
+<details class="updates">
+  <summary>Update log</summary>
+  <ol>
+    <li><strong>17 Dec 2026, v2.</strong> Both plans now run through 2028 and further if a loss or a depreciation schedule is still open, so a January purchase no longer loses the part of its write-off that would have landed after the old two-year window. The 2027 “Different” income field starts from your 2026 numbers. The SSTB paragraph quotes the same phase-in percentages as the table and covers both plans for every year. A 5-year MACRS election is followed through all six years. A sticky verdict bar shows the answer on a phone while you type.</li>
+    <li><strong>16 Dec 2026, v1.</strong> First release: 2026–2027 OBBBA rules, 100% bonus depreciation, §179 limits, §199A with the W-2 wage and UBIA limit, SSTB phase-out, shareable link and PNG result card.</li>
+  </ol>
+</details>
+
 <footer class="site">
   <div class="wrap">
     <p>QBI × 100% Bonus Depreciation Timing Calculator · 2026–2027 OBBBA rules · No sign-up, no data sent.</p>
@@ -632,7 +643,12 @@
   </div>
 </footer>
 
-<script src="engine.js?v=20261216183424"></script>
-<script src="app.js?v=20261216183424"></script>
+<script src="engine.js?v=20261217193000"></script>
+<script src="app.js?v=20261217193000"></script>
+<button id="stickyBar" class="sticky-bar" type="button" hidden aria-controls="results">
+  <span id="sbVerdict" class="sb-v">Jan 2027 saves $0</span>
+  <span id="sbPv" class="sb-p">PV +$0</span>
+  <span class="sb-cta">Details</span>
+</button>
 </body>
 </html>
