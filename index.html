@@ -153,6 +153,38 @@
   ]
 }
 </script>
+<style id="dens-css">
+.dens-answer{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.08);line-height:1.6;font-size:15.5px}
+.dens-answer p{margin:0 0 8px}
+.dens-answer p:last-child{margin-bottom:0}
+.dens-answer .dens-no{font-size:14.2px;opacity:.92}
+.dens-block{max-width:1080px;margin:26px auto 0;padding:20px 22px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:16px;background:rgba(127,127,127,.06)}
+.dens-block h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.dens-block h3{margin:18px 0 6px;font-size:16.5px}
+.dens-block p,.dens-block li{font-size:14.8px;line-height:1.62}
+.dens-block ul{padding-left:20px;margin:6px 0 10px}
+.dens-block a{text-decoration:underline;text-underline-offset:2px}
+.dens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.dens-tbl{width:100%;border-collapse:collapse;font-size:13.8px;line-height:1.45;min-width:560px}
+.dens-tbl th,.dens-tbl td{border:1px solid rgba(127,127,127,.35);padding:7px 9px;text-align:left;vertical-align:top}
+.dens-tbl thead th{background:rgba(127,127,127,.14);font-weight:700;white-space:nowrap}
+.dens-tbl tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.dens-note{font-size:12.6px;opacity:.72;margin:4px 0 0}
+.dens-src{font-size:13.6px;line-height:1.7;margin:10px 0 0}
+.dens-src a{text-decoration:underline;text-underline-offset:2px}
+.dens-assume{max-width:1080px;margin:26px auto 0;padding:16px 20px;box-sizing:border-box;border:1px dashed rgba(127,127,127,.55);border-radius:14px;background:rgba(127,127,127,.05);font-size:13.8px;line-height:1.6}
+.dens-assume h2{font-size:16px;margin:0 0 6px}
+.dens-assume ul{margin:4px 0 0;padding-left:20px}
+.dens-assume li{margin:0 0 3px}
+.dens-more{max-width:1080px;margin:26px auto 0;padding:0 0 4px;font-size:14.8px;line-height:1.7}
+.dens-more h2{font-size:18px;margin:0 0 6px}
+.dens-more a{text-decoration:underline;text-underline-offset:2px}
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
+@media(max-width:560px){.dens-block{padding:16px 14px}.dens-answer{padding:12px 14px}}
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -160,6 +192,7 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
+
 </head>
 <body>
 <header class="topbar">
@@ -188,6 +221,12 @@
       <span>✓ No sign-up · nothing leaves your browser</span>
     </div>
   </section>
+
+<section class="dens-answer" aria-label="Short answer">
+  <p><strong>Short answer.</strong> <strong>100% bonus depreciation under &sect;168(k) is permanent</strong> (OBBBA &sect;70301; IRS Notice 2026-11), so December and January get the same percentage &mdash; the only question is which tax year&rsquo;s brackets, thresholds and <strong>&sect;199A</strong> deduction make the write-off worth more. Buy in December when your 2026 marginal rate is higher than 2027&rsquo;s, or when the deduction pulls taxable income under the &sect;199A threshold ($201,750 single / $403,500 joint for 2026) or back out of the <strong>SSTB</strong> phase-in. Wait for January when 2027 income will be higher. And do not expect your full bracket: every dollar of equipment deduction also lowers QBI, so in the 24% bracket the real benefit is about <strong>19.2%, not 24%</strong>. The QBI deduction is claimed on <strong>Form 8995</strong> (Form 8995-A at higher income).</p>
+  <p class="dens-no"><strong>Don&rsquo;t use this calculator if</strong> you are buying used property and expecting bonus depreciation (used equipment gets &sect;179 or MACRS only), the equipment will not be placed in service by December 31 (an order or deposit is not enough), or you need state conformity, SE tax, NIIT or the &sect;461(l) loss limit modeled.</p>
+</section>
+<div class="ad-slot" data-ad-slot="top" hidden></div>
 
   <section id="calculator" class="calc" aria-labelledby="calcTitle">
     <h2 id="calcTitle">Your numbers</h2>
@@ -353,7 +392,10 @@
     </div>
   </section>
 
-  <section id="rules" class="rules card">
+  <div class="ad-slot" data-ad-slot="result" hidden></div>
+
+
+<section id="rules" class="rules card">
     <h2>2026–2027 rules used in this calculator</h2>
     <div class="tablewrap">
       <table class="tbl">
@@ -394,7 +436,42 @@
     </ul>
   </section>
 
-  <section id="faq" class="faq card">
+  <section class="dens-block" id="traps" aria-labelledby="trapsTitle">
+  <h2 id="trapsTitle">Two traps that change the answer</h2>
+  <h3>1 &middot; The $5,000 boundary: spend $1 more and lose $200 of deduction</h3>
+  <p>Single filer, $60,000 of other income, $6,000 of business QBI before the purchase, new equipment, 100% bonus
+  depreciation. Buy a <strong>$5,000</strong> machine in December: QBI drops to exactly $1,000, so the &sect;199A
+  <strong>minimum deduction of $400</strong> (available when QBI is at least $1,000) applies &mdash; the deduction is $400 and
+  December beats January by <strong>$24</strong>. Buy a <strong>$5,001</strong> machine: QBI after the write-off is $999,
+  below the $1,000 floor, the minimum vanishes and the deduction falls to 20% &times; $999 = $199.80 &mdash; the December
+  edge disappears completely (tie). One extra dollar of equipment cost $200.20 of deduction.</p>
+  <h3>2 &middot; Price &times; bracket is not the saving</h3>
+  <p>A $50,000 machine in the 24% bracket looks like $12,000 of federal tax saved. Because the deduction also removes
+  20% of QBI &mdash; and with it 20% of the QBI deduction &mdash; the calculator shows about <strong>$9,600</strong>
+  (24% &times; 80%). The gap is the &sect;199A interaction, and it is larger near the threshold and inside the SSTB
+  phase-in range.</p>
+  <h3>December 2026 vs January 2027 &mdash; what actually changes</h3>
+  <div class="dens-scroll">
+  <table class="dens-tbl">
+    <thead><tr><th>Item</th><th>Buy &amp; place in service Dec 2026</th><th>Buy &amp; place in service Jan 2027</th></tr></thead>
+    <tbody>
+      <tr><td>Bonus depreciation rate</td><td>100%</td><td>100%</td></tr>
+      <tr><td>Tax year the write-off lands</td><td>2026</td><td>2027</td></tr>
+      <tr><td>Standard deduction &mdash; single / joint</td><td>$16,100 / $32,200</td><td>$16,600 / $33,200</td></tr>
+      <tr><td>&sect;199A threshold &mdash; single / joint</td><td>$201,750 / $403,500</td><td>$208,300 / $416,600</td></tr>
+      <tr><td>&sect;199A minimum deduction / minimum QBI</td><td>$400 on QBI of $1,000+</td><td>$415 on QBI of $1,030+</td></tr>
+      <tr><td>&sect;179 cap / phase-out starts</td><td>$2,560,000 / $4,090,000</td><td>$2,640,000 / $4,230,000</td></tr>
+      <tr><td>Can the choice be changed later?</td><td colspan="2">No &mdash; the placed-in-service date fixes the year (a &sect;179 election for 2026 cannot be made after the year ends)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dens-note">Sources: OBBBA &sect;70301; IRS Notice 2026-11; Rev. Proc. 2025-32 &sect;4.24, &sect;4.26; Rev. Proc. 2026-35 &sect;3.26, &sect;3.28. UBIA (unadjusted basis immediately after acquisition) includes the new equipment&rsquo;s full cost and is not reduced by depreciation.</p>
+  <p>The business&rsquo;s other thresholds move at the same income: <a href="https://loodatools.com/scorpswitch/">LLC vs S-Corp
+  calculator</a>, <a href="https://loodatools.com/cliffmap/">CliffMap</a>, and the
+  <a href="https://loodatools.com/salt-bunching/">SALT + charitable bunching optimizer</a>.</p>
+</section>
+
+<section id="faq" class="faq card">
     <h2>Frequently asked questions</h2>
     <details open>
       <summary>Is 100% bonus depreciation still available for equipment bought in 2026 and 2027?</summary>
@@ -443,9 +520,22 @@
       <li>IRC §199A (qualified business income deduction), as amended by OBBBA §70105 (expanded phase-in ranges; $400 minimum deduction); IRC §168(k); IRC §179.</li>
     </ul>
     <p class="disclaimer">This tool provides general information and estimates for educational purposes only. It is not tax, legal or accounting advice. Tax law is complex and fact-specific — consult a qualified tax professional before acting.</p>
+  
+<p class="dens-src"><strong>Official sources:</strong> <a href="https://www.irs.gov/pub/irs-drop/n-26-11.pdf" target="_blank" rel="noopener nofollow">IRS Notice 2026-11 (PDF)</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2025-32</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2026-35</a> · <a href="https://www.irs.gov/pub/irs-pdf/f8995.pdf" target="_blank" rel="noopener nofollow">Form 8995 (PDF)</a> · <a href="https://www.irs.gov/pub/irs-pdf/f8995a.pdf" target="_blank" rel="noopener nofollow">Form 8995-A (PDF)</a> · <a href="https://www.law.cornell.edu/uscode/text/26/199A" target="_blank" rel="noopener nofollow">IRC &sect;199A</a> · <a href="https://www.law.cornell.edu/uscode/text/26/168" target="_blank" rel="noopener nofollow">IRC &sect;168</a> · <a href="https://www.law.cornell.edu/uscode/text/26/179" target="_blank" rel="noopener nofollow">IRC &sect;179</a></p>
   </section>
 
-  <section class="more" aria-labelledby="moreTitle">
+  <div class="dens-assume">
+  <h2>Assumptions &amp; limitations</h2>
+  <ul>
+    <li><strong>Tax year:</strong> 2026 and 2027 federal tables (Rev. Proc. 2025-32; Rev. Proc. 2026-35). One business, one equipment purchase.</li>
+    <li><strong>Deductions:</strong> the standard deduction or the itemized amount you enter; QBI is business income after business deductions including &sect;168(k) and &sect;179.</li>
+    <li><strong>State income tax is not included</strong> &mdash; many states, including California and New York, do not conform to bonus depreciation.</li>
+    <li>Not modeled: SE tax, NIIT, AMT, the &sect;461(l) excess business loss limit, other QBI businesses, REIT dividends, PTP income or capital gains.</li>
+    <li>Equipment must be placed in service (delivered, installed, ready for use) by Dec 31 to count in 2026. Educational estimate, not tax or legal advice.</li>
+  </ul>
+</div>
+
+<section class="more" aria-labelledby="moreTitle">
     <h2 id="moreTitle">More free US tax calculators</h2>
     <div class="moregrid">
       <a href="https://loodatools.com/salt-bunching/">🇺🇸 SALT + Charitable Bunching 2-Year Optimizer</a>
